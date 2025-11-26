@@ -122,7 +122,9 @@ export const Inventory = () => {
                                                 {product.category}
                                             </span>
                                         </td>
-                                        <td className="px-6 py-4 font-medium">${product.price.toFixed(2)}</td>
+                                        <td className="px-6 py-4 font-medium">
+                                            {new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' }).format(product.price)}
+                                        </td>
                                         <td className="px-6 py-4">
                                             <div className={cn(
                                                 "flex items-center gap-2",

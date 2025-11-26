@@ -37,7 +37,14 @@ export const Settings = () => {
                                 />
                                 <Input label="Correo Electrónico" defaultValue={user?.email} disabled />
                             </div>
-                            <Button onClick={handleUpdateProfile}>Guardar Cambios</Button>
+                            <Button onClick={async () => {
+                                try {
+                                    await updateUser({ name });
+                                    alert('Perfil actualizado correctamente');
+                                } catch (e: any) {
+                                    alert(e.message);
+                                }
+                            }}>Guardar Cambios</Button>
                         </div>
                     </section>
 
@@ -47,13 +54,26 @@ export const Settings = () => {
                             <Shield className="text-blue-600" size={20} />
                             Seguridad
                         </h2>
-                        <div className="space-y-4">
+                        <form onSubmit={async (e) => {
+                            e.preventDefault();
+                            const form = e.target as HTMLFormElement;
+                            const currentPassword = (form.elements.namedItem('currentPassword') as HTMLInputElement).value;
+                            const newPassword = (form.elements.namedItem('newPassword') as HTMLInputElement).value;
+
+                            try {
+                                await updateUser({ password: currentPassword, newPassword });
+                                alert('Contraseña actualizada correctamente');
+                                form.reset();
+                            } catch (e: any) {
+                                alert(e.message);
+                            }
+                        }} className="space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <Input label="Contraseña Actual" type="password" />
-                                <Input label="Nueva Contraseña" type="password" />
+                                <Input name="currentPassword" label="Contraseña Actual" type="password" required />
+                                <Input name="newPassword" label="Nueva Contraseña" type="password" required />
                             </div>
-                            <Button variant="secondary">Actualizar Contraseña</Button>
-                        </div>
+                            <Button type="submit" variant="secondary">Actualizar Contraseña</Button>
+                        </form>
                     </section>
                 </div>
 
@@ -70,7 +90,7 @@ export const Settings = () => {
                                     <span className="font-medium text-gray-700">Notificaciones</span>
                                 </div>
                                 <div className="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
-                                    <input type="checkbox" name="toggle" id="toggle" className="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" />
+                                    <input type="checkbox" name="toggle" id="toggle" aria-label="Activar notificaciones" className="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" />
                                     <label htmlFor="toggle" className="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
                                 </div>
                             </div>

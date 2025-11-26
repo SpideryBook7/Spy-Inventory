@@ -8,7 +8,7 @@ interface AuthState {
     login: (email: string, password: string) => Promise<void>;
     register: (name: string, email: string, password: string) => Promise<void>;
     logout: () => void;
-    updateUser: (data: Partial<User>) => void;
+    updateUser: (data: Partial<User> & { password?: string; newPassword?: string }) => Promise<void>;
     error: string | null;
 }
 
@@ -65,9 +65,29 @@ export const useAuthStore = create<AuthState>()(
 
             logout: () => set({ user: null, isAuthenticated: false }),
 
-            updateUser: (data) => set((state) => ({
-                user: state.user ? { ...state.user, ...data } : null
-            })),
+            updateUser: async (data) => {
+                const currentUser = get().user;
+                if (!currentUser) return;
+
+                try {
+                    const res = await fetch(`${API_URL}/update`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ ...data, id: currentUser.id }),
+                    });
+
+                    if (!res.ok) {
+                        const error = await res.json();
+                        throw new Error(error.error || 'Error al actualizar perfil');
+                    }
+
+                    const updatedUser = await res.json();
+                    set({ user: updatedUser, error: null });
+                } catch (error: any) {
+                    set({ error: error.message });
+                    throw error;
+                }
+            },
         }),
         {
             name: 'spy-invent-auth',

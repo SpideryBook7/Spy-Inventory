@@ -99,7 +99,9 @@ export const POS = () => {
                                 <h3 className="font-medium text-gray-900 line-clamp-2">{product.name}</h3>
                                 <p className="text-sm text-gray-500 mb-2">{product.sku}</p>
                                 <div className="mt-auto flex items-center justify-between w-full">
-                                    <span className="font-bold text-blue-600">${product.price.toFixed(2)}</span>
+                                    <span className="font-bold text-blue-600">
+                                        {new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' }).format(product.price)}
+                                    </span>
                                     <span className="text-xs text-gray-400">Stock: {product.stock}</span>
                                 </div>
                             </button>
@@ -128,7 +130,9 @@ export const POS = () => {
                             <div key={item.id} className="flex items-center gap-4 bg-gray-50 p-3 rounded-xl">
                                 <div className="flex-1">
                                     <h4 className="font-medium text-gray-900 line-clamp-1">{item.name}</h4>
-                                    <p className="text-blue-600 font-medium">${(item.price * item.quantity).toFixed(2)}</p>
+                                    <p className="text-blue-600 font-medium">
+                                        {new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' }).format(item.price * item.quantity)}
+                                    </p>
                                 </div>
                                 <div className="flex items-center gap-2 bg-white rounded-lg border border-gray-200 p-1">
                                     <button
@@ -162,7 +166,7 @@ export const POS = () => {
                 <div className="p-6 bg-gray-50 border-t border-gray-100 rounded-b-2xl space-y-4">
                     <div className="flex items-center justify-between text-lg font-bold text-gray-900">
                         <span>Total</span>
-                        <span>${total.toFixed(2)}</span>
+                        <span>{new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' }).format(total)}</span>
                     </div>
                     <Button
                         className="w-full py-3 text-lg"

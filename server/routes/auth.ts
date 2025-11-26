@@ -39,4 +39,33 @@ router.post('/login', async (req, res) => {
     }
 });
 
+// Update User
+router.put('/update', async (req, res) => {
+    try {
+        const { id, name, password, newPassword } = req.body;
+
+        const user = await User.findByPk(id);
+        if (!user) {
+            return res.status(404).json({ error: 'Usuario no encontrado' });
+        }
+
+        // Si se intenta cambiar la contraseña, verificar la actual
+        if (password && newPassword) {
+            if (user.getDataValue('password') !== password) {
+                return res.status(401).json({ error: 'Contraseña actual incorrecta' });
+            }
+            user.setDataValue('password', newPassword);
+        }
+
+        if (name) {
+            user.setDataValue('name', name);
+        }
+
+        await user.save();
+        res.json(user);
+    } catch (error) {
+        res.status(500).json({ error: 'Error al actualizar perfil' });
+    }
+});
+
 export default router;
