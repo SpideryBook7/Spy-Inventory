@@ -5,7 +5,13 @@ import { Button } from '../components/common/Button';
 import { Input } from '../components/common/Input';
 
 export const Settings = () => {
-    const { user } = useAuthStore();
+    const { user, updateUser } = useAuthStore();
+    const [name, setName] = React.useState(user?.name || '');
+
+    const handleUpdateProfile = () => {
+        updateUser({ name });
+        alert('Perfil actualizado correctamente');
+    };
 
     return (
         <div className="space-y-6">
@@ -24,10 +30,14 @@ export const Settings = () => {
                         </h2>
                         <div className="space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <Input label="Nombre Completo" defaultValue={user?.name} />
+                                <Input
+                                    label="Nombre Completo"
+                                    value={name}
+                                    onChange={(e) => setName(e.target.value)}
+                                />
                                 <Input label="Correo Electrónico" defaultValue={user?.email} disabled />
                             </div>
-                            <Button>Guardar Cambios</Button>
+                            <Button onClick={handleUpdateProfile}>Guardar Cambios</Button>
                         </div>
                     </section>
 
