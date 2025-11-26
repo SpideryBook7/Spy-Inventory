@@ -5,6 +5,8 @@ import { Dashboard } from './pages/Dashboard';
 import { Inventory } from './pages/Inventory';
 import { POS } from './pages/POS';
 import { SalesHistory } from './pages/History';
+import { Settings } from './pages/Settings';
+import { Checklists } from './pages/Checklists';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 
@@ -21,6 +23,8 @@ function App() {
             <Route path="inventory" element={<Inventory />} />
             <Route path="pos" element={<POS />} />
             <Route path="history" element={<SalesHistory />} />
+            <Route path="settings" element={<Settings />} />
+            <Route path="checklists" element={<Checklists />} />
           </Route>
         </Route>
 

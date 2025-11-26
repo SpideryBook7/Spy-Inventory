@@ -1,16 +1,26 @@
 import React from 'react';
-import { LayoutDashboard, Package, ShoppingCart, History, Settings, LogOut } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { LayoutDashboard, Package, ShoppingCart, History, Settings, LogOut, ClipboardCheck } from 'lucide-react';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { cn } from '../../utils/cn';
+import { useAuthStore } from '../../store/useAuthStore';
 
 const menuItems = [
     { icon: LayoutDashboard, label: 'Dashboard', path: '/' },
     { icon: Package, label: 'Inventario', path: '/inventory' },
     { icon: ShoppingCart, label: 'Ventas (POS)', path: '/pos' },
     { icon: History, label: 'Historial', path: '/history' },
+    { icon: ClipboardCheck, label: 'Inspecciones', path: '/checklists' },
 ];
 
 export const Sidebar = () => {
+    const navigate = useNavigate();
+    const { logout } = useAuthStore();
+
+    const handleLogout = () => {
+        logout();
+        navigate('/login');
+    };
+
     return (
         <aside className="h-screen w-64 bg-slate-900 text-white flex flex-col fixed left-0 top-0 z-50">
             <div className="p-6 border-b border-slate-800">
@@ -41,11 +51,24 @@ export const Sidebar = () => {
             </nav>
 
             <div className="p-4 border-t border-slate-800">
-                <button className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">
+                <NavLink
+                    to="/settings"
+                    className={({ isActive }) =>
+                        cn(
+                            "flex items-center gap-3 px-4 py-3 w-full rounded-xl transition-colors mb-1",
+                            isActive
+                                ? "bg-slate-800 text-white"
+                                : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                        )
+                    }
+                >
                     <Settings size={20} />
                     <span className="font-medium">Configuración</span>
-                </button>
-                <button className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-red-400 hover:bg-red-500/10 transition-colors mt-1">
+                </NavLink>
+                <button
+                    onClick={handleLogout}
+                    className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-red-400 hover:bg-red-500/10 transition-colors"
+                >
                     <LogOut size={20} />
                     <span className="font-medium">Cerrar Sesión</span>
                 </button>
