@@ -34,13 +34,22 @@ export const useAppStore = create<AppState>((set, get) => ({
     error: null,
 
     fetchData: async () => {
+        // Obtener userId del auth store (localStorage)
+        const authStorage = localStorage.getItem('spy-invent-auth');
+        if (!authStorage) return;
+        const { state } = JSON.parse(authStorage);
+        const userId = state.user?.id;
+
+        if (!userId) return;
+
         set({ loading: true });
         try {
+            const headers = { 'x-user-id': userId };
             const [productsRes, salesRes, movementsRes, suppliersRes] = await Promise.all([
-                fetch(`${API_URL}/products`),
-                fetch(`${API_URL}/sales`),
-                fetch(`${API_URL}/movements`),
-                fetch(`${API_URL}/suppliers`)
+                fetch(`${API_URL}/products`, { headers }),
+                fetch(`${API_URL}/sales`, { headers }),
+                fetch(`${API_URL}/movements`, { headers }),
+                fetch(`${API_URL}/suppliers`, { headers })
             ]);
 
             const products = await productsRes.json();
@@ -55,10 +64,15 @@ export const useAppStore = create<AppState>((set, get) => ({
     },
 
     addProduct: async (product) => {
+        const authStorage = localStorage.getItem('spy-invent-auth');
+        if (!authStorage) return;
+        const { state } = JSON.parse(authStorage);
+        const userId = state.user?.id;
+
         try {
             const res = await fetch(`${API_URL}/products`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', 'x-user-id': userId },
                 body: JSON.stringify(product),
             });
             const newProduct = await res.json();
@@ -69,10 +83,15 @@ export const useAppStore = create<AppState>((set, get) => ({
     },
 
     updateProduct: async (id, updatedProduct) => {
+        const authStorage = localStorage.getItem('spy-invent-auth');
+        if (!authStorage) return;
+        const { state } = JSON.parse(authStorage);
+        const userId = state.user?.id;
+
         try {
             const res = await fetch(`${API_URL}/products/${id}`, {
                 method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', 'x-user-id': userId },
                 body: JSON.stringify(updatedProduct),
             });
             const product = await res.json();
@@ -85,8 +104,16 @@ export const useAppStore = create<AppState>((set, get) => ({
     },
 
     deleteProduct: async (id) => {
+        const authStorage = localStorage.getItem('spy-invent-auth');
+        if (!authStorage) return;
+        const { state } = JSON.parse(authStorage);
+        const userId = state.user?.id;
+
         try {
-            await fetch(`${API_URL}/products/${id}`, { method: 'DELETE' });
+            await fetch(`${API_URL}/products/${id}`, {
+                method: 'DELETE',
+                headers: { 'x-user-id': userId }
+            });
             set((state) => ({
                 products: state.products.filter((p) => p.id !== id)
             }));
@@ -96,10 +123,15 @@ export const useAppStore = create<AppState>((set, get) => ({
     },
 
     addSale: async (sale) => {
+        const authStorage = localStorage.getItem('spy-invent-auth');
+        if (!authStorage) return;
+        const { state } = JSON.parse(authStorage);
+        const userId = state.user?.id;
+
         try {
             const res = await fetch(`${API_URL}/sales`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', 'x-user-id': userId },
                 body: JSON.stringify(sale),
             });
             const newSale = await res.json();
@@ -110,10 +142,15 @@ export const useAppStore = create<AppState>((set, get) => ({
     },
 
     addMovement: async (movement) => {
+        const authStorage = localStorage.getItem('spy-invent-auth');
+        if (!authStorage) return;
+        const { state } = JSON.parse(authStorage);
+        const userId = state.user?.id;
+
         try {
             const res = await fetch(`${API_URL}/movements`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', 'x-user-id': userId },
                 body: JSON.stringify(movement),
             });
             const newMovement = await res.json();
@@ -124,10 +161,15 @@ export const useAppStore = create<AppState>((set, get) => ({
     },
 
     addSupplier: async (supplier) => {
+        const authStorage = localStorage.getItem('spy-invent-auth');
+        if (!authStorage) return;
+        const { state } = JSON.parse(authStorage);
+        const userId = state.user?.id;
+
         try {
             const res = await fetch(`${API_URL}/suppliers`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', 'x-user-id': userId },
                 body: JSON.stringify(supplier),
             });
             const newSupplier = await res.json();
@@ -138,10 +180,15 @@ export const useAppStore = create<AppState>((set, get) => ({
     },
 
     updateSupplier: async (id, updatedSupplier) => {
+        const authStorage = localStorage.getItem('spy-invent-auth');
+        if (!authStorage) return;
+        const { state } = JSON.parse(authStorage);
+        const userId = state.user?.id;
+
         try {
             const res = await fetch(`${API_URL}/suppliers/${id}`, {
                 method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', 'x-user-id': userId },
                 body: JSON.stringify(updatedSupplier),
             });
             const supplier = await res.json();
@@ -154,8 +201,16 @@ export const useAppStore = create<AppState>((set, get) => ({
     },
 
     deleteSupplier: async (id) => {
+        const authStorage = localStorage.getItem('spy-invent-auth');
+        if (!authStorage) return;
+        const { state } = JSON.parse(authStorage);
+        const userId = state.user?.id;
+
         try {
-            await fetch(`${API_URL}/suppliers/${id}`, { method: 'DELETE' });
+            await fetch(`${API_URL}/suppliers/${id}`, {
+                method: 'DELETE',
+                headers: { 'x-user-id': userId }
+            });
             set((state) => ({
                 suppliers: state.suppliers.filter((s) => s.id !== id)
             }));
