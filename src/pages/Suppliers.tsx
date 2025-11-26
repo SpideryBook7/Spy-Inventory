@@ -54,7 +54,6 @@ export const Suppliers = () => {
             updateSupplier(editingSupplier.id, formData);
         } else {
             addSupplier({
-                id: crypto.randomUUID(),
                 name: formData.name!,
                 contact: formData.contact!,
                 phone: formData.phone!,
@@ -109,12 +108,14 @@ export const Suppliers = () => {
                                     </div>
                                     <div className="flex gap-2">
                                         <button
+                                            aria-label={`Editar proveedor ${supplier.name}`}
                                             onClick={() => openModal(supplier)}
                                             className="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
                                         >
                                             <Edit size={16} />
                                         </button>
                                         <button
+                                            aria-label={`Eliminar proveedor ${supplier.name}`}
                                             onClick={() => deleteSupplier(supplier.id)}
                                             className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                                         >

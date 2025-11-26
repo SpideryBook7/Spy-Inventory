@@ -35,9 +35,6 @@ export const Inventory = () => {
         } else {
             addProduct({
                 ...formData as Product,
-                id: crypto.randomUUID(),
-                createdAt: new Date().toISOString(),
-                updatedAt: new Date().toISOString(),
             });
         }
         closeModal();

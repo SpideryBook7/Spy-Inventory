@@ -55,7 +55,6 @@ export const POS = () => {
         if (cart.length === 0) return;
 
         const sale = {
-            id: crypto.randomUUID(),
             items: cart,
             total,
             date: new Date().toISOString(),
