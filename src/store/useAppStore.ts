@@ -1,11 +1,12 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { Product, Sale, Movement } from '../types';
+import type { Product, Sale, Movement, Supplier } from '../types';
 
 interface AppState {
     products: Product[];
     sales: Sale[];
     movements: Movement[];
+    suppliers: Supplier[];
 
     addProduct: (product: Product) => void;
     updateProduct: (id: string, product: Partial<Product>) => void;
@@ -13,6 +14,10 @@ interface AppState {
 
     addSale: (sale: Sale) => void;
     addMovement: (movement: Movement) => void;
+
+    addSupplier: (supplier: Supplier) => void;
+    updateSupplier: (id: string, supplier: Partial<Supplier>) => void;
+    deleteSupplier: (id: string) => void;
 }
 
 export const useAppStore = create<AppState>()(
@@ -21,6 +26,7 @@ export const useAppStore = create<AppState>()(
             products: [],
             sales: [],
             movements: [],
+            suppliers: [],
 
             addProduct: (product) => set((state) => ({
                 products: [...state.products, product]
@@ -42,6 +48,20 @@ export const useAppStore = create<AppState>()(
 
             addMovement: (movement) => set((state) => ({
                 movements: [movement, ...state.movements]
+            })),
+
+            addSupplier: (supplier) => set((state) => ({
+                suppliers: [...state.suppliers, supplier]
+            })),
+
+            updateSupplier: (id, updatedSupplier) => set((state) => ({
+                suppliers: state.suppliers.map((s) =>
+                    s.id === id ? { ...s, ...updatedSupplier } : s
+                )
+            })),
+
+            deleteSupplier: (id) => set((state) => ({
+                suppliers: state.suppliers.filter((s) => s.id !== id)
             })),
         }),
         {
