@@ -12,21 +12,15 @@ export const Login = () => {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setError('');
 
-        // Simulación de login
-        if (email && password.length >= 6) {
-            login({
-                id: '1',
-                name: 'Usuario Demo',
-                email: email,
-                role: 'admin',
-            });
+        try {
+            await login(email, password);
             navigate('/');
-        } else {
-            setError('Credenciales inválidas. La contraseña debe tener al menos 6 caracteres.');
+        } catch (err: any) {
+            setError(err.message || 'Error al iniciar sesión');
         }
     };
 

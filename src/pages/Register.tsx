@@ -7,26 +7,21 @@ import { Input } from '../components/common/Input';
 
 export const Register = () => {
     const navigate = useNavigate();
-    const { login } = useAuthStore();
+    const { register } = useAuthStore();
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setError('');
 
-        if (name && email && password.length >= 6) {
-            login({
-                id: crypto.randomUUID(),
-                name,
-                email,
-                role: 'user',
-            });
+        try {
+            await register(name, email, password);
             navigate('/');
-        } else {
-            setError('Por favor completa todos los campos correctamente.');
+        } catch (err: any) {
+            setError(err.message || 'Error al registrarse');
         }
     };
 
