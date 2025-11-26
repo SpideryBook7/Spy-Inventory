@@ -1,4 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useAuthStore } from './store/useAuthStore';
+import { useAppStore } from './store/useAppStore';
 import { Layout } from './components/layout/Layout';
 import { ProtectedRoute } from './components/layout/ProtectedRoute';
 import { Dashboard } from './pages/Dashboard';
@@ -13,6 +16,12 @@ import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 
 function App() {
+  const { fetchData } = useAppStore();
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
   return (
     <BrowserRouter>
       <Routes>
