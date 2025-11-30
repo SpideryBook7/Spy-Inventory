@@ -21,6 +21,8 @@ interface AppState {
     addSupplier: (supplier: Omit<Supplier, 'id'>) => Promise<void>;
     updateSupplier: (id: string, supplier: Partial<Supplier>) => Promise<void>;
     deleteSupplier: (id: string) => Promise<void>;
+
+    clearData: () => void;
 }
 
 const API_URL = 'http://localhost:3001/api';
@@ -217,5 +219,15 @@ export const useAppStore = create<AppState>((set, get) => ({
         } catch (error) {
             console.error(error);
         }
+    },
+
+    clearData: () => {
+        set({
+            products: [],
+            sales: [],
+            movements: [],
+            suppliers: [],
+            error: null,
+        });
     },
 }));

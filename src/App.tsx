@@ -16,11 +16,16 @@ import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 
 function App() {
-  const { fetchData } = useAppStore();
+  const { fetchData, clearData } = useAppStore();
+  const { user, isAuthenticated } = useAuthStore();
 
   useEffect(() => {
-    fetchData();
-  }, [fetchData]);
+    if (isAuthenticated && user) {
+      fetchData();
+    } else {
+      clearData();
+    }
+  }, [isAuthenticated, user, fetchData, clearData]);
 
   return (
     <BrowserRouter>
